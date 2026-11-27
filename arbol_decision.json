@@ -1,14 +1,6 @@
 {
   "inicio": {
-    "texto": "¡Hola! ✨ Bienvenida/o a tu chatbot de moda personal. Para empezar a armar tus looks, ¿cuál es tu nombre?",
-    "requiereInput": true,
-    "tipoValidacion": "texto",
-    "placeholder": "Tu nombre aquí...",
-    "guardarEleccion": true,
-    "siguiente": "pregunta_estilo"
-  },
-  "pregunta_estilo": {
-    "texto": "¡Un gusto saludarte! 🛍️ ¿Qué estilo de ropa te define mejor?",
+    "texto": "¡Hola! ✨ Bienvenida/o a tu asistente de Moda & Tendencias. Para empezar a armar tus looks, ¿qué estilo te define mejor?",
     "opciones": [
       {
         "texto": "👟 Urbano / Streetwear",
@@ -31,12 +23,16 @@
     "texto": "Sabiendo que te encanta el estilo {estilo}, ¿qué te interesa consultar hoy?",
     "opciones": [
       {
-        "texto": "💡 ¿Qué te interesa de la moda?",
+        "texto": "💡 Consejo para mi estilo",
         "siguiente": "interes_moda"
       },
       {
-        "texto": "✨ ¿Cuál es el nuevo artículo de moda?",
+        "texto": "✨ Nuevo artículo tendencia",
         "siguiente": "nuevo_articulo"
+      },
+      {
+        "texto": "🔄 Cambiar de estilo",
+        "siguiente": "inicio"
       },
       {
         "texto": "❌ Terminar conversación",
@@ -58,7 +54,7 @@
     ]
   },
   "nuevo_articulo": {
-    "texto": "Recomendación del momento: El artículo tendencia de esta temporada son los blazers oversized en colores pastel y los championes retro con plataformas.",
+    "texto": "Tendencia de temporada: Para potenciar tu onda {estilo}, el artículo estrella del momento son los blazers oversized en colores pastel y los championes retro con plataformas.",
     "opciones": [
       {
         "texto": "🔙 Volver al menú principal",
@@ -71,7 +67,7 @@
     ]
   },
   "fin": {
-    "texto": "¡Gracias por conversar sobre moda! 💖 Guardé tu preferencia {estilo} para la próxima sesión. ¡Nos vemos pronto!",
+    "texto": "¡Gracias por conversar sobre moda! 💖 Guardé tu preferencia {estilo} para esta sesión. ¡Nos vemos pronto!",
     "opciones": [
       {
         "texto": "🔄 Reiniciar conversación",
