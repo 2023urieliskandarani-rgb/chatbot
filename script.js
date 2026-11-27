@@ -2,7 +2,7 @@
 let arbolDecision = {};
 let estiloElegido = '';
 
-// Referencias del DOM usando las partes indicadas
+// Referencias del DOM
 const zonaMensajes = document.getElementById('zona-de-mensajes');
 const ingresoMensajes = document.getElementById('ingreso-de-mensajes');
 
@@ -30,7 +30,7 @@ function cargarArbolDecision() {
         });
 }
 
-// Mensaje obligatorio de error si se abre sin servidor local
+// Mensaje de error si se abre sin servidor local
 function mostrarMensajeErrorServidor() {
     zonaMensajes.innerHTML = '';
     ingresoMensajes.innerHTML = '';
@@ -45,10 +45,15 @@ function mostrarMensajeErrorServidor() {
 
 // Navegación entre nodos del árbol
 function irANodo(idNodo) {
+    // Limpiar memoria si se reinicia desde cero
+    if (idNodo === 'inicio') {
+        estiloElegido = '';
+    }
+
     const nodo = arbolDecision[idNodo];
     if (!nodo) return;
 
-    // Personalizar texto si se recordó una elección previa
+    // Personalizar texto reemplazando la variable {estilo}
     let textoBot = nodo.texto;
     if (estiloElegido && textoBot.includes('{estilo}')) {
         textoBot = textoBot.replace('{estilo}', estiloElegido);
@@ -57,9 +62,8 @@ function irANodo(idNodo) {
     agregarMensajeBot(textoBot);
     ingresoMensajes.innerHTML = '';
 
-    if (nodo.requiereInput) {
-        renderizarInput(nodo);
-    } else if (nodo.opciones && nodo.opciones.length > 0) {
+    // Renderizar únicamente botones de opciones
+    if (nodo.opciones && nodo.opciones.length > 0) {
         nodo.opciones.forEach(opcion => {
             const boton = document.createElement('button');
             boton.className = 'opcion-btn';
@@ -72,7 +76,7 @@ function irANodo(idNodo) {
             boton.addEventListener('click', () => {
                 agregarMensajeUsuario(opcion.texto);
 
-                // Guardar la elección en memoria si la opción lo indica
+                // Guardar la elección de estilo en memoria
                 if (opcion.guardarEstilo) {
                     estiloElegido = opcion.guardarEstilo;
                 }
@@ -98,64 +102,4 @@ function agregarMensajeUsuario(texto) {
     msj.textContent = texto;
     zonaMensajes.appendChild(msj);
     zonaMensajes.scrollTop = zonaMensajes.scrollHeight;
-}
-
-// Formulario exclusivo cuando sea imperioso solicitar datos
-function renderizarInput(nodo) {
-    const contenedor = document.createElement('div');
-    contenedor.className = 'input-contenedor';
-
-    const fila = document.createElement('div');
-    fila.className = 'input-fila';
-
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.className = 'input-datos';
-    input.placeholder = nodo.placeholder || 'Escribí tu respuesta...';
-
-    const btnEnviar = document.createElement('button');
-    btnEnviar.type = 'button';
-    btnEnviar.className = 'opcion-btn';
-    btnEnviar.textContent = 'Enviar';
-
-    const msjError = document.createElement('span');
-    msjError.className = 'msj-error';
-
-    fila.appendChild(input);
-    fila.appendChild(btnEnviar);
-    contenedor.appendChild(fila);
-    contenedor.appendChild(msjError);
-
-    const enviar = () => {
-        const valor = input.value.trim();
-
-        if (nodo.tipoValidacion === 'texto') {
-            if (!valor || /\d/.test(valor)) {
-                msjError.textContent = '⚠️ Por favor, ingresá un nombre válido (sin números).';
-                return;
-            }
-        } else if (nodo.tipoValidacion === 'numero') {
-            if (isNaN(valor) || valor === '') {
-                msjError.textContent = '⚠️ Por favor, ingresá un número válido.';
-                return;
-            }
-        }
-
-        if (nodo.guardarEleccion) {
-            estiloElegido = valor;
-        }
-
-        agregarMensajeUsuario(valor);
-        irANodo(nodo.siguiente);
-    };
-
-    btnEnviar.addEventListener('click', enviar);
-    input.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            enviar();
-        }
-    });
-
-    ingresoMensajes.appendChild(contenedor);
 }
